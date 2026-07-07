@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="https://aframe.io/releases/1.1.0/aframe.min.js"></script>
+    <script src="./color-toggle.js"></script>
+    <script src="./target-marker.js"></script>
+    <script src="mover.js"></script>
+    <script src ="return-emitter.js"></script>
+
+    <title>Hello</title>
+</head>
+
+<body>
+
+<a-scene cursor="rayOrigin: mouse">
+
+    <a-assets>
+        <img id="skyTexture" src="assets/sky.jpg">
+        <a-asset-item id="couchModel" src="assets/couch.glb"></a-asset-item>
+    </a-assets>
+
+    <a-sky src="#skyTexture"></a-sky>
+
+    <!-- camera + cursor -->
+    <a-entity id="rig" position="0 1.6 0">
+        <a-camera look-controls wasd-controls>
+            <a-cursor></a-cursor>
+        </a-camera>
+    </a-entity>
+
+    <a-box position="-1.5 1 -1.5" rotation="0 0 0" color="#4CC3D9" target-marker animation="property: rotation; to: 0 360 0; easing: linear; dur: 5000; loop:true"></a-box>
+
+    <a-sphere position="0 4 -3" radius="1.25" color="#EF2D5E" mover></a-sphere>
+
+    <a-cylinder position="2 0.75 -2"
+                radius="0.5"
+                height="1.5"
+                color="#FFC650"
+                color-toggle>
+    </a-cylinder>
+
+    <a-plane position="0 0 -4"
+             rotation="-90 0 0"
+             width="8"
+             height="8"
+             color="#7BC8A4"
+             return-emitter>
+    </a-plane>
+
+    <a-entity gltf-model="#couchModel"
+              position="0 0 0"
+              rotation="0 90 0"
+              scale="1 1 1">
+    </a-entity>
+
+</a-scene>
+
+</body>
+</html>
+
